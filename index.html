@@ -6,43 +6,43 @@
 <title>Grammar Battle</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f4fc;--ink:#3b3550;--muted:#6f6888;--panel:#fff;--soft:rgba(150,140,200,.14);--a:#d0e4f7;--b:#fcd9c3;--used:rgba(150,140,170,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1b2b;--ink:#f1edfa;--muted:#b3acc9;--panel:#2b2639;--a:#3d5a78;--b:#7a5238}}
+:root{--bg:#f7f4fc;--ink:#3b3550;--muted:#6f6888;--panel:#fff;--soft:rgba(150,140,200,.14);--used:rgba(150,140,170,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--c0:#d0e4f7;--c1:#e0d8f7;--c2:#faefb8;--c3:#d3e8d3;--c4:#fcd9c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1b2b;--ink:#f1edfa;--muted:#b3acc9;--panel:#2b2639;--c0:#3d5a78;--c1:#55487f;--c2:#7a6f2e;--c3:#3f6a45;--c4:#7a5238}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;padding:14px;text-align:center}
 h1{font:800 clamp(28px,6vw,48px) 'Baloo 2',sans-serif;margin:4px 0;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
 h1 span{padding:0 16px;border-radius:18px;color:#3b3550}
 h1 span:first-child{background:#e0d8f7}h1 span:last-child{background:#faefb8}
-.sub{margin:0 0 16px;color:var(--muted);font-weight:700;font-size:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:0 auto}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.col{--c:var(--a)}.col.b{--c:var(--b)}
-.cat{background:var(--c);color:#3b3550;border-radius:18px;padding:10px 12px;font:800 20px 'Baloo 2',sans-serif;box-shadow:0 4px 0 rgba(59,53,80,.15);margin-bottom:12px;line-height:1.2}
-.cat small{display:block;font:700 13px 'Nunito',sans-serif;opacity:.8}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.pt{border:0;border-radius:14px;min-height:62px;font:800 24px 'Baloo 2',sans-serif;color:#3b3550;background:var(--c);box-shadow:0 4px 0 rgba(59,53,80,.15);cursor:pointer;transition:transform .12s}
+.sub{margin:0 0 14px;color:var(--muted);font-weight:700;font-size:14px}
+h2{font:800 26px 'Baloo 2',sans-serif;margin:22px 0 8px}
+.wrap{overflow-x:auto;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;max-width:1200px;min-width:700px;margin:0 auto}
+.cat{border-radius:16px;padding:8px;min-height:74px;display:flex;flex-direction:column;justify-content:center;color:#3b3550;font:800 15px/1.2 'Baloo 2',sans-serif;background:var(--c);box-shadow:0 4px 0 rgba(59,53,80,.15)}
+.cat small{font:700 12px 'Nunito',sans-serif;opacity:.85}
+.pt{border:0;border-radius:14px;min-height:64px;font:800 28px 'Baloo 2',sans-serif;color:#3b3550;background:var(--c);box-shadow:0 4px 0 rgba(59,53,80,.15);cursor:pointer;transition:transform .12s}
 .pt:hover{transform:translateY(-2px)}
 .pt:focus-visible,.btn:focus-visible,.x:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.pt.used{background:var(--used);color:rgba(150,140,170,.7);box-shadow:none;cursor:default;transform:none}
-.bar{margin:18px auto 0}
+.pt.used{background:var(--used);color:rgba(150,140,170,.7);box-shadow:none}
 .btn{border:0;border-radius:999px;padding:10px 20px;font:800 15px 'Baloo 2',sans-serif;background:#d3e8d3;color:#3b3550;cursor:pointer;box-shadow:0 3px 0 rgba(59,53,80,.15)}
-.btn.alt{background:#e0d8f7}
-dialog{border:0;border-radius:22px;padding:0;width:min(660px,94vw);max-height:90vh;overflow:auto;background:var(--panel);color:var(--ink);text-align:left}
+.btn.alt{background:#e0d8f7;margin-top:20px}
+dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);max-height:90vh;overflow:auto;background:var(--panel);color:var(--ink);text-align:left}
 dialog::backdrop{background:rgba(30,25,45,.55)}
-.hd{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--c);color:#3b3550;font:800 19px 'Baloo 2',sans-serif}
+.hd{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--c);color:#3b3550;font:800 18px 'Baloo 2',sans-serif}
 .pill{background:rgba(255,255,255,.75);border-radius:999px;padding:0 14px}
 .x{margin-left:auto;border:0;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.8);font-size:20px;cursor:pointer;color:#3b3550}
 .bd{padding:18px 22px 24px}
 .txt{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--soft);font:italic 600 18px/1.5 'Nunito',sans-serif}
 .q{font:800 21px/1.4 'Nunito',sans-serif;margin:0 0 18px}
+.why{margin-top:10px;font:600 16px/1.5 'Nunito',sans-serif;color:var(--muted)}
 .ans{margin-top:18px;padding:14px 18px;border-left:6px solid #9fd0a0;border-radius:12px;background:var(--soft);font:800 19px/1.45 'Nunito',sans-serif}
 </style>
 </head>
 <body>
 <h1><span>Grammar</span><span>Battle</span></h1>
 <p class="sub">Pick any category and any points. The higher the points, the harder the question.</p>
-<div class="cols" id="cols"></div>
-<div class="bar"><button class="btn alt" id="reset">Reset board</button></div>
+<div id="app"></div>
+<button class="btn alt" id="reset">Reset board</button>
 
 <dialog id="dlg">
   <div class="hd" id="hd"><span id="hcat"></span><span class="pill" id="hpts"></span><button class="x" id="close" aria-label="Close">×</button></div>
@@ -50,80 +50,114 @@ dialog::backdrop{background:rgba(30,25,45,.55)}
     <p class="txt" id="txt" hidden></p>
     <p class="q" id="q"></p>
     <button class="btn" id="show">Show Answer</button>
-    <div class="ans" id="ans" hidden></div>
+    <div class="ans" id="ans" hidden><div id="aa"></div><div class="why" id="why"></div></div>
   </div>
 </dialog>
 
 <script>
-/* Each question: [text (or ""), question, answer]. Points: 20, 24, ... 92, then 100. */
+/* Each question: [text (or ""), question, answer]. Points: 20, 40, 60, 80, 100. */
+const PTS=[20,40,60,80,100];
+/* Short explanation for each answer. Same order as DATA: EXPL[book][unit][question]. */
+const EXPL=[[
+["Short adjective ending in one vowel + one consonant: double the consonant and add -er (big → bigger).","“Mine” replaces “my hair” so we don’t repeat the noun: shorter than my hair = shorter than mine.","The text says only 30% of twins are identical and 70% are fraternal, so fraternal twins are more common.","Heavy ends in -y: change y to i and add -er (heavier). After than, use a possessive: Kim’s (backpack).","The text says twins touched each other more than themselves, which shows a special bond even before birth."],
+["Plans use am/is/are going to + place. She → is.","Two times = twice. Once = 1 time, twice = 2 times, three times = 3 or more.","The last sentence gives the reason: you can’t forget slogans and jingles.","Use What + are + they + doing? to ask about what people are doing or planning.","The text lists tools such as characters (cartoons on cereal boxes) and famous people (athletes selling sneakers). Any two tools with examples are correct."],
+["Use would in questions with you: What would you like? It’s a polite way to ask.","A short answer repeats would: Yes, he would. / No, he wouldn’t.","Because gives a reason. The text says dinner is the main meal, so lunch is small.","Because + reason: I usually eat fruit in the morning because it’s tasty. With so, the reason comes first: It’s tasty, so I usually eat fruit in the morning.","Find the details in the text: made from white ground maize, eaten with hands, dipped in tasty sauces."],
+["Use should + base verb to give advice. A fever means you need rest, so you should stay in bed.","Use a reflexive pronoun when the subject and object are the same person. Philip → himself.","The text gives the cause: the virus goes into the air and spreads to other people, so we should stay home.","They is the subject (my grandparents), so the reflexive pronoun is themselves.","Read for the steps: boil the egg, take off the shell, rub it on the face, head, and neck. It relaxes you, and stress causes many headaches."],
+["Use there were with plural nouns in the past (chimps). Use there was with singular nouns.","Answer a Why question with Because + a reason.","Why → Because. The reason is in the second sentence: farmers burn the forests.","To ask about a past number: How many + plural noun + were there…?","Two Why questions: it has legs, so it moves on land; the ponds are polluted, so it’s nearly extinct."]
+],[
+["After How about, use verb + -ing (gerund): joining.","After love, like, and enjoy, use verb + -ing: playing.","The text says the club is for people who want to build robots, and tells you to see Mr. Larson in room 105.","After be interested in, use verb + -ing: playing.","Right-brained people are creative and good at painting and acting. Dina loves acting, so she fits this type."],
+["Ago signals the past, so use simple past: visit + -ed = visited.","Superlative: the + adjective + -est for three or more things (the tallest of the three).","Find the key facts: she met a cameraman, and six months ago they got married.","After when, use simple past for a past time: when I was ten (not am).","The text says a female is usually the leader, and most male elephants leave the herd after age 14."],
+["Use could + base verb for a suggestion or possibility: We could have a car wash.","Be going to is for plans. The team is singular, so use is going to.","Find Grade 9 in the text. The pattern is You’re going to + verb: have a dance and sell tickets.","Use could + base verb to make suggestions. Any sensible idea works.","The text gives the reason: people are impatient and rarely read long texts, so use few words."],
+["Less + adjective + than compares two things. $20 is cheaper than $30, so it is less expensive.","Use the most + adjective for the highest of three or more. $50 is the highest price.","Adjective + enough: tight enough. It is the opposite of too baggy, and enough comes after the adjective.","Read for the complaints: the cords are too long, there’s no case, they fall out of the ears. Pick any two.","Bartering means exchanging goods without money. For the date, look for the time words: about 2,000 years ago."],
+["Past continuous: was/were + verb-ing for an action in progress. Samuel → was hiking.","Questions use Were you + verb-ing…? The short answer is No, I wasn’t.","Were setting up (past continuous) is the longer action. When it started to rain is the interruption.","While + past continuous: the longer action (was lying) comes after while, and the shorter action (fell asleep) is in simple past.","Compare their feelings: Mom said it wasn’t fun, but Jenny said she had a great time and gave reasons."]
+]];
 const DATA=[
-{name:"A",sub:"Big English 4 · Weird and Wild",cls:"a",qs:[
-["","Complete: “A hundred years ago, ____ more than one million chimps.” (there was / there were)","There were."],
-["","Complete: “Now ____ only about 200,000 chimps.” (there is / there are)","There are."],
-["","Complete: “____ Komodo dragons were there fifty years ago?”","How many."],
+{book:"Big English 4",cats:[
+{name:"Unit 1",sub:"Kids in My Class",qs:[
+["","Complete: “Chris is ____ (big) than Tom.”","bigger."],
+["","Complete: “Annette’s hair is shorter than my hair. Annette’s hair is shorter than ____.” (mine / yours)","mine."],
+["Identical twins look exactly alike, but other twins are called fraternal: they don’t look alike. Fraternal twins are much more common than identical twins: only 30% of all twins are identical, and 70% are fraternal.","True or false: Identical twins are more common than fraternal twins.","False. Fraternal twins are more common (70%)."],
+["","Make one sentence with a comparative: “Sam’s backpack is heavy. Kim’s backpack is not heavy.”","Sam’s backpack is heavier than Kim’s."],
+["In 2010, researchers in Padova, Italy, showed images of twins growing inside their mother. The twins touched each other more than they touched themselves. These little brothers and sisters begin to love each other even before they are born.","What did the images tell us about twins?","Twins have a special relationship. They touch each other more than themselves, even before they are born."]]},
+{name:"Unit 2",sub:"Our Schedule",qs:[
+["","Complete: “Where is she going after school? She ____ going to the library.”","is."],
+["","Complete: “I go to the dentist ____ a year.” (2 times)","twice."],
+["Slogans and jingles are a great way to sell. These are words or tunes that you remember all day. In fact, you can’t forget them!","Why are slogans and jingles a clever tool?","Because you can’t forget them."],
+["","Write the question: “They’re going shopping.”","What are they doing?"],
+["A character or cartoon can help to sell food. Advertisers put them on boxes of cereal. When a famous person uses a product, we want to use it, too. For example, famous athletes can sell sneakers.","Name two tools advertisers use. Give an example for each.","Characters/cartoons (e.g., on cereal boxes) and famous people (e.g., athletes selling sneakers)."]]},
+{name:"Unit 3",sub:"Food Around the World",qs:[
+["","Complete: “What ____ you like? I’d like some soup.”","would."],
+["","Complete: “Would he like to try some curry? Yes, he ____.”","would."],
+["Lunch is usually a small meal because dinner is the main meal of the day in England.","Why is lunch usually a small meal in England?","Because dinner is the main meal of the day."],
+["","Combine with because: “I usually eat fruit in the morning. It’s tasty.”","I usually eat fruit in the morning because it’s tasty."],
+["In Zambia, many kids eat a dish called nshima for lunch. Nshima is a sticky dough made from white ground maize. They eat it with their hands. They dip it into tasty sauces. People in Zambia often eat nshima for both lunch and dinner.","What is nshima made from, and how do people eat it?","It’s made from white ground maize. People eat it with their hands and dip it into tasty sauces."]]},
+{name:"Unit 4",sub:"How Do You Feel?",qs:[
+["","Complete: “You have a fever. You ____ stay in bed.” (should / shouldn’t)","should."],
+["","Complete: “Philip fell and hurt ____ on the playground.”","himself."],
+["Viruses are in the air. If you sneeze, and you don’t use a tissue, the virus goes into the air. This is why we shouldn’t go to school with a bad cough or cold.","Why shouldn’t we go to school with a bad cough or cold?","Because the virus goes into the air and can spread to other people."],
+["","Complete: “My grandparents are 80. They take good care of ____.”","themselves."],
+["In China, it’s common to cure a headache with an egg! You boil the egg, take off the shell, and rub the egg on your face, head, and neck until the egg becomes cool. Rubbing with the egg relaxes you, like a massage. Often headaches are because of stress.","How do people in China use an egg for a headache? Why does it help?","They boil the egg, take off the shell, and rub it on the face, head, and neck. It helps because it relaxes you (headaches are often because of stress)."]]},
+{name:"Unit 5",sub:"Weird and Wild",qs:[
+["","Complete: “A hundred years ago, ____ more than one million chimps.” (there was / there were)","there were."],
 ["","Complete: “Why are chimps endangered? ____ people are moving into their habitat.”","Because."],
-["","Complete: “Yesterday, ____ three kids at the meeting. Today, ____ eight kids.”","There were, there are."],
-["Chimps are endangered. A hundred years ago there were more than one million chimps. But now there are only 200,000.","How many chimps were there 100 years ago?","More than one million."],
-["","Correct the mistake: “There was more than 100,000 tigers in the 1900s.”","There were more than 100,000 tigers in the 1900s."],
-["","Make a question: “Komodo dragons are endangered because people are killing them.”","Why are Komodo dragons endangered?"],
 ["Bumblebee bats live in caves in the forests of Thailand and Myanmar. They’re endangered because each year farmers burn the forests where they live.","Why are bumblebee bats endangered?","Because farmers burn the forests where they live."],
-["","Make a question with How many: “There were more than 20,000 Komodo dragons fifty years ago.”","How many Komodo dragons were there fifty years ago?"],
-["It lives in the streams and ponds near Mexico City, but most of these ponds are now polluted, and the fish is nearly extinct.","Why is the Mexican walking fish nearly extinct?","Because most of the ponds where it lives are polluted."],
-["","Combine with because: “Andean condors are endangered. They are getting sick and dying.”","Andean condors are endangered because they are getting sick and dying."],
-["They live in trees with red moss on their branches, so they can hide from their predators.","Why do red pandas live in trees with red moss?","So they can hide from their predators."],
-["Asian dragons don’t have wings. They look like giant lizards, but they aren’t scary.","True or false: Asian dragons have wings.","False. They don’t have wings."],
-["Data — Cheetah. 100 years ago: more than 100,000. Now: 12,000.","Write two sentences with there were and there are.","There were more than 100,000 cheetahs 100 years ago. Now there are only 12,000."],
-["The Egyptian tortoise is so unusual that everyone wants one as a pet. As a result, there are fewer than 7,500 left in the wild now.","Why are there fewer than 7,500 Egyptian tortoises in the wild?","Because everyone wants one as a pet."],
-["Western fairy-tale dragons have giant wings and breathe fire, so they’re usually scary! However, there are some stories about good dragons in Western culture.","True or false: All Western dragons are bad.","False. There are some stories about good dragons."],
-["Data — Asian elephant. 100 years ago: 90,000. Now: 45,000. Why endangered: People are killing them. Their habitat is disappearing.","Write three sentences: before, now, and why.","There were 90,000 Asian elephants 100 years ago. Now there are 45,000. They are endangered because people are killing them and their habitat is disappearing."],
-["The Komodo dragon is now an endangered species because of predators and changes in its habitat.","Write one Why question and one Because answer.","Why is the Komodo dragon endangered? Because of predators and changes in its habitat."],
-["It’s not really a fish – it’s a kind of salamander. It has legs, so it can move around on land. Most of these ponds are now polluted, and the fish is nearly extinct.","Why can the Mexican walking fish move on land, and why is it nearly extinct?","Because it has legs (it’s a kind of salamander). It’s nearly extinct because most of the ponds are polluted."]
+["","Make a question: “There were more than 20,000 Komodo dragons fifty years ago.”","How many Komodo dragons were there fifty years ago?"],
+["It’s not really a fish – it’s a kind of salamander. It has legs, so it can move around on land. Most of these ponds are now polluted, and the fish is nearly extinct.","Why can the Mexican walking fish move on land? Why is it nearly extinct?","Because it has legs (it’s a kind of salamander). It’s nearly extinct because most of the ponds where it lives are polluted."]]}
 ]},
-{name:"B",sub:"Big English 5 · Vacation Time",cls:"b",qs:[
-["Mom was packing their food when Jenny walked into the kitchen.","Complete: “Mom ____ packing the food.” (was / were)","was."],
+{book:"Big English 5",cats:[
+{name:"Unit 1",sub:"My Interests",qs:[
+["","Complete: “How about ____ (join) the baseball team?”","joining."],
+["","Complete: “I love ____ (play) baseball.”","playing."],
+["Try the new after-school science club! It has plans to enter the national Junior Robotics competition this year. So if you want to try building a robot, this club is for you. See Mr. Larson in room 105 for more information.","Who should join the science club? Who should they see?","People who want to try building a robot. They should see Mr. Larson in room 105."],
+["","Correct the mistake: “I’m interested in play the trumpet.”","I’m interested in playing the trumpet."],
+["Left-brained people are logical and practical. They’re good at analyzing details. They enjoy solving math problems and playing chess. Right-brained people are creative and imaginative. They’re good at activities like painting and acting.","Dina loves acting. Is she probably left-brained or right-brained? Why?","Right-brained, because right-brained people are creative and good at activities like painting and acting."]]},
+{name:"Unit 2",sub:"Family Ties",qs:[
+["","Complete: “She ____ (visit) Mexico City three years ago.”","visited."],
+["","Complete: “Sue is tall. She’s the ____ (tall) of the three.”","tallest."],
+["Last year, we were on TV. We had our own reality show called Circus Family. My cousin Gillian met a cameraman, and six months ago they got married. Now he’s learning the trapeze, too!","Who did Gillian meet on the TV show? What happened six months ago?","She met a cameraman. They got married."],
+["","Correct the mistake: “We moved to Miami when I am ten.”","We moved to Miami when I was ten."],
+["Elephants live in herds, or groups, of six to twelve elephants. After the age of 14, most male elephants leave the herd to live on their own most of the time. One female is usually the leader of the herd.","Who usually leads an elephant herd? What do most male elephants do after age 14?","A female leads the herd. Most male elephants leave the herd and live on their own."]]},
+{name:"Unit 3",sub:"Helping Others",qs:[
+["","Complete: “How could we raise money? We ____ have a car wash.”","could."],
+["","Complete: “Our soccer team ____ going to have a cake sale next week.” (is / are)","is."],
+["Grade 7: You’re going to sell chocolate bars. Grade 8: You’re going to sell water bottles. Grade 9: You’re going to have a dance and sell tickets. Grade 10: You’re going to have a cake sale.","What is Grade 9 going to do?","They’re going to have a dance and sell tickets."],
+["","The school band wants to buy new drums. Make one suggestion with could.","Example: We could have a concert. / We could sell tickets."],
+["People are impatient and will rarely read a long text to see what it’s about. The amount of text should be just right to get your message across, so focus on your message and say it with as few words as possible.","Why should an ad use as few words as possible?","Because people are impatient and rarely read a long text."]]},
+{name:"Unit 4",sub:"Shopping Around",qs:[
+["","Complete: “The red shoes are $30. The blue shoes are $20. The blue shoes are ____ expensive than the red shoes.” (more / less)","less."],
+["","Complete: “The black shoes are $50. They are ____ expensive of all.” (the most / more)","the most."],
+["","Complete: “Those jeans are too baggy. They aren’t tight ____.”","enough."],
+["I don’t like them! The cords are too long, and there’s no case like the one they showed online. They aren’t as good as they looked. Plus, the Ear Pals keep falling out of my ears.","Name two problems with the Ear Pals.","The cords are too long; there’s no case; they keep falling out of the ears (any two)."],
+["About 10,000 years ago, people used bartering: they exchanged goods between them, like livestock and grain, instead of using money. About 3,000 years ago, people started using other things as money, like shells. The first coins appeared about 2,000 years ago.","What is bartering? When did the first coins appear?","Bartering is exchanging goods without money. The first coins appeared about 2,000 years ago."]]},
+{name:"Unit 5",sub:"Vacation Time",qs:[
 ["","Complete: “Samuel ____ (hike) when he got thirsty.”","was hiking."],
-["","Complete: “Was he biking when it started to rain? Yes, he ____.”","was."],
-["","Complete: “They ____ (wait) for the bus when it started to rain.”","were waiting."],
-["","Complete: “Alicia broke her leg while she ____ (ski).”","was skiing."],
 ["","Complete: “____ you swimming when you got sunburned? No, I ____.”","Were, wasn’t."],
-["Jenny looked up at the sky. “It’s getting cloudy,” said Jenny. Suddenly they heard thunder.","When Jenny was looking at the sky, what did she hear?","Thunder."],
-["","Complete with when or while: “Jenny played her video game ____ her mother made jelly sandwiches.”","while."],
-["Jenny and Mom were setting up the tent when it started to rain.","What were they doing when it started to rain?","They were setting up the tent."],
-["","Answer (Yes): “Was Tim hiking when his sunglasses broke?”","Yes, he was."],
-["While Jenny’s mother was packing everything into the car, it stopped raining.","What happened while Jenny’s mother was packing the car?","It stopped raining."],
-["","Put in order: Billy and Lisa / biking / Were / when / they heard thunder","Were Billy and Lisa biking when they heard thunder?"],
-["","Correct the mistake: “While I hiked, I got dozens of mosquito bites.”","While I was hiking, I got dozens of mosquito bites."],
-["While I was lying on the sand, I fell asleep and woke up with a terrible sunburn.","What happened while Daniel was lying on the sand?","He fell asleep and woke up with a terrible sunburn."],
-["","Make a question: “He was horseback riding when he got hurt.”","What was he doing when he got hurt?"],
-["","Make a question and answer No: Jenny / make a fire / when it started to rain","Was Jenny making a fire when it started to rain? No, she wasn’t."],
+["Jenny and Mom were setting up the tent when it started to rain.","What were Jenny and Mom doing when it started to rain?","They were setting up the tent."],
 ["","Combine with while: “Daniel was lying on the sand. He fell asleep.”","While Daniel was lying on the sand, he fell asleep."],
-["Jenny waited inside the car with her video game. While Jenny’s mother was packing everything into the car, it stopped raining.","Was Jenny waiting in the car while her mom was packing?","Yes, she was."],
-["I went to the beach… I got a terrible sunburn. I went hiking… I got dozens of mosquito bites. I went horseback riding… I broke my leg.","Write three sentences with while.","He got sunburned while he was lying on the sand. He got mosquito bites while he was hiking. He broke his leg while he was horseback riding."],
-["Mom said, “You were right, Jenny. That wasn’t much fun.” “What? I had a great time, Mom!” said Jenny. “I ate jelly sandwiches all weekend, and I reached Level 12 on my video game.”","Did Jenny and her mom feel the same about the trip? Explain.","No. Mom thought it wasn’t much fun, but Jenny had a great time because she ate jelly sandwiches and reached Level 12 on her video game."]
+["Mom said, “You were right, Jenny. That wasn’t much fun.” “What? I had a great time, Mom!” said Jenny. “I ate jelly sandwiches all weekend, and I reached Level 12 on my video game.”","Did Jenny and her mom feel the same about the trip? Explain.","No. Mom thought it wasn’t much fun, but Jenny had a great time because she ate jelly sandwiches and reached Level 12 on her video game."]]}
 ]}];
-const pts=i=>i<19?20+4*i:100;
 const used=new Set(),$=id=>document.getElementById(id),dlg=$('dlg');
 function build(){
-  const cols=$('cols');cols.innerHTML='';
-  DATA.forEach((c,ci)=>{
-    const col=document.createElement('section');col.className='col '+c.cls;
-    col.innerHTML='<div class="cat">'+c.name+'<small>'+c.sub+'</small></div>';
-    const g=document.createElement('div');g.className='grid';
-    c.qs.forEach((_,i)=>{
-      const k=ci+'-'+i,b=document.createElement('button');
-      b.className='pt'+(used.has(k)?' used':'');b.textContent=pts(i);b.disabled=used.has(k);
-      b.setAttribute('aria-label',c.name+' '+pts(i)+' points');
-      b.onclick=()=>openQ(ci,i,k);g.appendChild(b);
-    });
-    col.appendChild(g);cols.appendChild(col);
+  const app=$('app');app.innerHTML='';
+  DATA.forEach((b,bi)=>{
+    const h=document.createElement('h2');h.textContent=b.book;app.appendChild(h);
+    const w=document.createElement('div');w.className='wrap';const g=document.createElement('div');g.className='grid';
+    b.cats.forEach((c,ci)=>{const d=document.createElement('div');d.className='cat';d.style.setProperty('--c','var(--c'+ci+')');d.innerHTML=c.name+'<small>'+c.sub+'</small>';g.appendChild(d)});
+    PTS.forEach((p,r)=>b.cats.forEach((c,ci)=>{
+      const k=bi+'-'+ci+'-'+r,t=document.createElement('button');
+      t.className='pt'+(used.has(k)?' used':'');t.style.setProperty('--c','var(--c'+ci+')');t.textContent=p;
+      t.setAttribute('aria-label',b.book+' '+c.name+' '+p+' points');
+      t.onclick=()=>openQ(bi,ci,r,k);g.appendChild(t);
+    }));
+    w.appendChild(g);app.appendChild(w);
   });
 }
-function openQ(ci,i,k){
-  const c=DATA[ci],[t,q,a]=c.qs[i];used.add(k);
-  $('hd').style.setProperty('--c',ci?'var(--b)':'var(--a)');
-  $('hcat').textContent='Category '+c.name;$('hpts').textContent=pts(i)+' points';
+function openQ(bi,ci,r,k){
+  const b=DATA[bi],c=b.cats[ci],[t,q,a]=c.qs[r];used.add(k);
+  $('hd').style.setProperty('--c','var(--c'+ci+')');
+  $('hcat').textContent=b.book+' · '+c.name+' ('+c.sub+')';$('hpts').textContent=PTS[r]+' points';
   $('txt').textContent=t;$('txt').hidden=!t;$('q').textContent=q;
-  $('ans').textContent=a;$('ans').hidden=true;$('show').hidden=false;
+  $('aa').textContent=a;$('why').textContent='💡 '+(EXPL[bi][ci][r]||'');$('ans').hidden=true;$('show').hidden=false;
   dlg.showModal();
 }
 $('show').onclick=()=>{$('ans').hidden=false;$('show').hidden=true};
